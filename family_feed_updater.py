@@ -32,7 +32,7 @@ MAX_NEWS_PER_STOCK = 2
 
 OPENDART_LIST_URL = "https://opendart.fss.or.kr/api/list.json"
 OPENDART_DOC_URL = "https://opendart.fss.or.kr/api/document.xml"
-NAVER_NEWS_URL = "https://openapi.naver.com/v1/search/news.json"
+NAVER_NEWS_URL = "https://naverapihub.apigw.ntruss.com/search/v1/news"
 
 ENV_PATH = Path(".env")
 SEEN_PATH = Path("seen_items.json")
@@ -184,13 +184,15 @@ def fetch_naver_news(
     resp = requests.get(
         NAVER_NEWS_URL,
         headers={
-            "X-Naver-Client-Id": client_id,
-            "X-Naver-Client-Secret": client_secret,
+            "X-NCP-APIGW-API-KEY-ID": client_id,
+            "X-NCP-APIGW-API-KEY": client_secret,
         },
         params={"query": corp_name, "display": 10, "sort": "date"},
         timeout=15,
     )
-    resp.raise_for_status()
+    if not resp.ok:
+        print(f"[NEWS 오류] {corp_name} ({resp.status_code}): {resp.text[:300]}")
+        return []
     items = resp.json().get("items", [])
 
     results: list[dict] = []
