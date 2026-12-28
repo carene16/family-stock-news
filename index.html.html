@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리집 공시·뉴스 해석기</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-scale: 1;
+    }
+    html.large-text {
+      --font-scale: 1.15;
+    }
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F7F6F2;
+      color: #1F2937;
+      font-size: calc(15px * var(--font-scale));
+      -webkit-font-smoothing: antialiased;
+    }
+    .text-scale-sm { font-size: calc(0.84rem * var(--font-scale)); }
+    .text-scale-base { font-size: calc(0.96rem * var(--font-scale)); }
+    .text-scale-lg { font-size: calc(1.12rem * var(--font-scale)); }
+    .text-scale-xl { font-size: calc(1.32rem * var(--font-scale)); }
+    .card-hover {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.06);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 상단 헤더 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-stone-900 text-white flex items-center justify-center shrink-0 font-bold text-sm">
+          공
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-bold text-stone-900 text-scale-lg leading-tight truncate">우리집 공시·뉴스 해석기</h1>
+          <p class="text-stone-500 text-xs truncate">호재·악재 한눈에 + 3가지 관점 쉬운 해석</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-large-text" type="button"
+          class="px-3 py-1.5 rounded-full border border-stone-300 bg-white text-stone-700 text-xs font-semibold hover:bg-stone-100 transition whitespace-nowrap"
+          aria-pressed="false">
+          가+ 글자 크게
+        </button>
+        <button id="btn-open-glossary" type="button"
+          class="px-3 py-1.5 rounded-full border border-stone-300 bg-white text-stone-700 text-xs font-semibold hover:bg-stone-100 transition whitespace-nowrap">
+          쉬운 용어
+        </button>
+      </div>
+    </div>
+
+    <!-- 메인 탭 내비게이션 -->
+    <div class="max-w-4xl mx-auto px-4 flex gap-1 border-t border-stone-100 overflow-x-auto no-scrollbar">
+      <button type="button" data-tab="feed"
+        class="tab-btn px-4 py-2.5 text-scale-sm font-semibold border-b-2 border-stone-900 text-stone-900 whitespace-nowrap transition">
+        오늘의 해석
+      </button>
+      <button type="button" data-tab="analyze"
+        class="tab-btn px-4 py-2.5 text-scale-sm font-semibold border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap transition">
+        직접 해석하기
+      </button>
+      <button type="button" data-tab="import"
+        class="tab-btn px-4 py-2.5 text-scale-sm font-semibold border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap transition">
+        JSON 가져오기 · 설정
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 space-y-5">
+
+    <!-- 탭 1: 오늘의 해석 (피드) -->
+    <section id="view-feed" class="space-y-4 fade-in">
+      <!-- 안내 배너 -->
+      <div class="bg-amber-50/90 border border-amber-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <p class="text-amber-900 text-scale-sm leading-snug">
+          처음 화면은 사용법을 익히기 위한 <strong>예시 데이터 4건</strong>입니다. <strong>직접 해석하기</strong>나 <strong>JSON 가져오기</strong>로 실제 공시·뉴스를 바로 추가할 수 있어요.
+        </p>
+        <span class="text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full shrink-0">기기 내 저장</span>
+      </div>
+
+      <!-- 공시·뉴스 사이트 바로가기 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold text-stone-500 mr-0.5">바로가기:</span>
+        <a href="https://dart.fss.or.kr/" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-stone-300 text-stone-800 text-xs font-semibold hover:bg-stone-900 hover:text-white hover:border-stone-900 transition">
+          DART 전자공시 ↗
+        </a>
+        <a href="https://kind.krx.co.kr/" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-stone-300 text-stone-800 text-xs font-semibold hover:bg-stone-900 hover:text-white hover:border-stone-900 transition">
+          거래소 KIND ↗
+        </a>
+        <a href="https://finance.naver.com/news/" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-stone-300 text-stone-800 text-xs font-semibold hover:bg-stone-900 hover:text-white hover:border-stone-900 transition">
+          네이버 증권 뉴스 ↗
+        </a>
+      </div>
+
+      <!-- 요약 필터 카드 (클릭 시 바로 필터링) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" data-sentiment="ALL"
+          class="summary-btn text-left rounded-2xl border-2 border-stone-900 bg-white p-3.5 transition">
+          <div class="text-xs text-stone-500 font-medium">전체 보기</div>
+          <div id="count-all" class="text-2xl font-bold text-stone-900 mt-0.5">0</div>
+        </button>
+        <button type="button" data-sentiment="POSITIVE"
+          class="summary-btn text-left rounded-2xl border border-stone-200 bg-white p-3.5 hover:border-red-300 transition">
+          <div class="text-xs text-red-600 font-semibold">▲ 호재</div>
+          <div id="count-pos" class="text-2xl font-bold text-red-600 mt-0.5">0</div>
+        </button>
+        <button type="button" data-sentiment="NEGATIVE"
+          class="summary-btn text-left rounded-2xl border border-stone-200 bg-white p-3.5 hover:border-blue-300 transition">
+          <div class="text-xs text-blue-600 font-semibold">▼ 악재</div>
+          <div id="count-neg" class="text-2xl font-bold text-blue-600 mt-0.5">0</div>
+        </button>
+        <button type="button" data-sentiment="NEUTRAL"
+          class="summary-btn text-left rounded-2xl border border-stone-200 bg-white p-3.5 hover:border-stone-400 transition">
+          <div class="text-xs text-stone-600 font-semibold">● 중립 · 판단유보</div>
+          <div id="count-neu" class="text-2xl font-bold text-stone-700 mt-0.5">0</div>
+        </button>
+      </div>
+
+      <!-- 관심 종목 + 검색 -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <input id="search-input" type="text"
+              placeholder="종목명, 공시 제목, 키워드 검색 (예: 자사주, 유상증자)"
+              class="w-full pl-3.5 pr-3.5 py-2.5 rounded-xl border border-stone-300 text-scale-sm focus:outline-none focus:ring-2 focus:ring-stone-800" />
+          </div>
+          <select id="source-filter"
+            class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-scale-sm font-medium text-stone-700 focus:outline-none focus:ring-2 focus:ring-stone-800">
+            <option value="ALL">출처: 전체</option>
+            <option value="DART 공시">DART 공시만</option>
+            <option value="언론 뉴스">언론 뉴스만</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-xs font-semibold text-stone-500 mr-1">관심 종목:</span>
+          <div id="watchlist-chips" class="flex items-center gap-1.5 flex-wrap"></div>
+          <button id="btn-add-ticker" type="button"
+            class="px-2.5 py-1 rounded-full border border-dashed border-stone-400 text-xs font-semibold text-stone-600 hover:bg-stone-100 transition">
+            + 종목 추가
+          </button>
+        </div>
+      </div>
+
+      <!-- 공시·뉴스 카드 목록 -->
+      <div id="feed-list" class="space-y-3"></div>
+
+      <!-- 빈 결과 안내 -->
+      <div id="feed-empty" class="hidden bg-white rounded-2xl border border-stone-200 p-10 text-center space-y-2">
+        <p class="font-semibold text-stone-800 text-scale-base">조건에 맞는 공시·뉴스가 없습니다.</p>
+        <p class="text-stone-500 text-scale-sm">검색어를 지우거나 필터를 ‘전체 보기’로 바꿔보세요.</p>
+        <button id="btn-reset-filters" type="button"
+          class="mt-2 px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-700 transition">
+          필터 초기화
+        </button>
+      </div>
+    </section>
+
+    <!-- 탭 2: 직접 해석하기 -->
+    <section id="view-analyze" class="hidden space-y-4 fade-in">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 space-y-4">
+        <div>
+          <h2 class="font-bold text-stone-900 text-scale-lg">새 공시·뉴스 붙여넣어 바로 해석하기</h2>
+          <p class="text-stone-500 text-scale-sm mt-1">
+            제목과 본문을 붙여넣으면 규칙 기반 분석 엔진이 호재·악재 여부와 3가지 관점을 즉시 정리해 목록 맨 위에 추가합니다.
+          </p>
+        </div>
+
+        <!-- 원클릭 예시 채우기 -->
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-stone-500">눌러서 예시로 바로 시험해보기:</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-sample="rights"
+              class="sample-btn px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold hover:bg-blue-100 transition">
+              유상증자 (운영자금)
+            </button>
+            <button type="button" data-sample="burn"
+              class="sample-btn px-3 py-1.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-semibold hover:bg-red-100 transition">
+              자사주 취득·소각
+            </button>
+            <button type="button" data-sample="contract"
+              class="sample-btn px-3 py-1.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-semibold hover:bg-red-100 transition">
+              대형 공급계약
+            </button>
+            <button type="button" data-sample="rumor"
+              class="sample-btn px-3 py-1.5 rounded-full bg-stone-100 text-stone-700 border border-stone-300 text-xs font-semibold hover:bg-stone-200 transition">
+              추정·기대감 뉴스
+            </button>
+          </div>
+        </div>
+
+        <form id="analyze-form" class="space-y-3.5 pt-1">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="input-corp" class="block text-xs font-semibold text-stone-700 mb-1">종목명 *</label>
+              <input id="input-corp" type="text" required placeholder="예: 삼성전자"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-scale-sm focus:outline-none focus:ring-2 focus:ring-stone-800" />
+            </div>
+            <div>
+              <label for="input-source" class="block text-xs font-semibold text-stone-700 mb-1">출처 유형</label>
+              <select id="input-source"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-scale-sm focus:outline-none focus:ring-2 focus:ring-stone-800">
+                <option value="DART 공시">DART 공시 (확정)</option>
+                <option value="언론 뉴스">언론 뉴스 (기사)</option>
+              </select>
+            </div>
+            <div>
+              <label for="input-ret5" class="block text-xs font-semibold text-stone-700 mb-1">최근 5일 주가 등락률 (선택)</label>
+              <input id="input-ret5" type="number" step="0.1" placeholder="예: 12.5 또는 -4.2"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-scale-sm focus:outline-none focus:ring-2 focus:ring-stone-800" />
+            </div>
+          </div>
+
+          <div>
+            <label for="input-title" class="block text-xs font-semibold text-stone-700 mb-1">공시·뉴스 제목 *</label>
+            <input id="input-title" type="text" required placeholder="예: 자기주식 소각 결정"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-scale-sm focus:outline-none focus:ring-2 focus:ring-stone-800" />
+          </div>
+
+          <div>
+            <label for="input-url" class="block text-xs font-semibold text-stone-700 mb-1">원문 링크 (선택)</label>
+            <input id="input-url" type="url" placeholder="https://dart.fss.or.kr/... 또는 뉴스 기사 주소"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-scale-sm focus:outline-none focus:ring-2 focus:ring-stone-800" />
+          </div>
+
+          <div>
+            <label for="input-body" class="block text-xs font-semibold text-stone-700 mb-1">본문 내용 *</label>
+            <textarea id="input-body" rows="5" required
+              placeholder="DART 공시 요약이나 뉴스 본문을 그대로 붙여넣어 주세요. (자금 목적, 금액, 매출 대비 비율, 소각 여부 등)"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-scale-sm focus:outline-none focus:ring-2 focus:ring-stone-800 leading-relaxed"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="submit"
+              class="px-5 py-2.5 rounded-xl bg-stone-900 text-white text-scale-sm font-bold hover:bg-stone-700 transition">
+              호재·악재 해석하고 목록에 추가
+            </button>
+            <button id="btn-clear-form" type="button"
+              class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-600 text-scale-sm font-medium hover:bg-stone-100 transition">
+              내용 지우기
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 탭 3: JSON 가져오기 · 설정 -->
+    <section id="view-import" class="hidden space-y-4 fade-in">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 space-y-3">
+        <div>
+          <h2 class="font-bold text-stone-900 text-scale-lg">AI 분석 결과(JSON) 붙여넣어 추가하기</h2>
+          <p class="text-stone-500 text-scale-sm mt-1">
+            Python 스크립트나 Gemini에서 받은 JSON 결과를 그대로 붙여넣으면 카드로 예쁘게 정리해 보여줍니다.
+          </p>
+        </div>
+        <textarea id="json-import-input" rows="7"
+          placeholder='{"sentiment":"호재","certainty":"확정","event_type":"주주환원","one_line_summary":"...","perspectives":{"단기_수급":"...","펀더멘털":"...","주주가치":"..."}}'
+          class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-stone-800 leading-relaxed"></textarea>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-import-json" type="button"
+            class="px-4 py-2.5 rounded-xl bg-stone-900 text-white text-scale-sm font-semibold hover:bg-stone-700 transition">
+            JSON 카드로 추가하기
+          </button>
+          <button id="btn-copy-prompt" type="button"
+            class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-700 text-scale-sm font-semibold hover:bg-stone-100 transition">
+            AI 해석 프롬프트 복사
+          </button>
+          <button id="btn-export-json" type="button"
+            class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-700 text-scale-sm font-semibold hover:bg-stone-100 transition">
+            내 목록 JSON 복사
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h3 class="font-bold text-stone-900 text-scale-base">데이터 초기화</h3>
+          <p class="text-stone-500 text-scale-sm">추가한 항목을 지우고 처음 예시 데이터 4건으로 되돌립니다.</p>
+        </div>
+        <button id="btn-reset-data" type="button"
+          class="px-4 py-2 rounded-xl border border-red-200 bg-red-50 text-red-700 text-scale-sm font-semibold hover:bg-red-100 transition shrink-0">
+          예시 데이터로 초기화
+        </button>
+      </div>
+
+      <div class="bg-stone-100 rounded-2xl border border-stone-200 p-4 text-stone-600 text-scale-sm leading-relaxed">
+        <strong>참고:</strong> 이 페이지는 별도 서버 없이 브라우저 안에서 동작하므로 개인 서버나 비공개 API와 직접 통신하지 않습니다. 실제 DART 자동 수집은 앞서 만든 Python 스크립트(`dart_analyzer.py`)로 JSON을 만든 뒤 위 칸에 붙여넣어 함께 활용하시면 됩니다.
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-4xl w-full mx-auto px-4 py-6 text-center text-xs text-stone-400">
+    우리집 공시·뉴스 해석기 · 투자 판단의 최종 책임은 본인에게 있으며, 원문 공시를 반드시 함께 확인하세요.
+  </footer>
+
+  <!-- 상세 해석 모달 -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 fade-in">
+      <div id="detail-modal-body" class="p-6 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- 쉬운 용어 모달 -->
+  <div id="glossary-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-stone-200 p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-stone-900 text-scale-lg">엄마랑 같이 보는 쉬운 공시 용어</h3>
+        <button id="btn-close-glossary" type="button" class="w-8 h-8 rounded-full hover:bg-stone-100 text-stone-500 font-bold">✕</button>
+      </div>
+      <div class="space-y-3 text-scale-sm">
+        <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
+          <div class="font-bold text-stone-900">유상증자</div>
+          <p class="text-stone-600 mt-1">회사가 새 주식을 발행해 돈을 마련하는 것입니다. 빚 갚거나 운영비로 쓰면 기존 주주 몫이 줄어 악재인 경우가 많습니다.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
+          <div class="font-bold text-stone-900">자사주 취득 vs 소각</div>
+          <p class="text-stone-600 mt-1">취득은 회사가 자기 주식을 사두는 것이고, <strong>소각</strong>은 아예 없애버리는 것입니다. 소각까지 해야 남은 주식 가치가 진짜로 올라갑니다.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
+          <div class="font-bold text-stone-900">리픽싱 (전환가 조정)</div>
+          <p class="text-stone-600 mt-1">전환사채(CB)를 주식으로 바꿀 가격을 주가가 내릴 때 같이 낮춰주는 조건입니다. 주식이 너무 많이 늘어나 기존 주주에게 불리합니다.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
+          <div class="font-bold text-stone-900">재료 소멸 (선반영)</div>
+          <p class="text-stone-600 mt-1">좋은 소식이 나오기 전에 이미 주가가 많이 올라가 있으면, 발표 당일에는 오히려 차익을 챙기려는 매도세가 나와 내릴 수 있다는 뜻입니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 종목 추가 모달 -->
+  <div id="ticker-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl border border-stone-200 p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-stone-900 text-scale-base">관심 종목 추가</h3>
+        <button id="btn-close-ticker" type="button" class="w-8 h-8 rounded-full hover:bg-stone-100 text-stone-500 font-bold">✕</button>
+      </div>
+      <form id="ticker-form" class="space-y-3">
+        <input id="ticker-input" type="text" required placeholder="예: LG에너지솔루션"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-scale-sm focus:outline-none focus:ring-2 focus:ring-stone-800" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-stone-900 text-white text-scale-sm font-semibold hover:bg-stone-700 transition">
+          추가하기
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white px-5 py-2.5 rounded-full text-sm font-medium shadow-lg"></div>
+
+  <script>
+    const STORAGE_KEY_ITEMS = 'family_disclosure_items_v1';
+    const STORAGE_KEY_WATCH = 'family_disclosure_watch_v1';
+    const STORAGE_KEY_LARGE = 'family_disclosure_large_v1';
+
+    const DEFAULT_WATCHLIST = ['삼성전자', 'SK하이닉스', '현대차', 'NAVER'];
+
+    const DEFAULT_ITEMS = [
+      {
+        id: 'sample-1',
+        corp_name: '현대차',
+        source_type: 'DART 공시',
+        published_at: '2026-12-28 14:20',
+        title: '자기주식 취득 및 소각 결정 (예시)',
+        is_sample: true,
+        analysis: {
+          sentiment: '강한호재',
+          confidence: 0.91,
+          certainty: '확정',
+          event_type: '주주환원',
+          scale_assessment: '시가총액 대비 약 1.8% 규모 (예시)',
+          one_line_summary: '자사주 매입 후 전량 소각 확정으로 주당 가치 상승',
+          perspectives: {
+            단기_수급: '확정 공시로 기관·외국인 수급 유입에 긍정적입니다. 다만 최근 주가가 많이 올랐다면 단기 차익 매물은 체크하세요.',
+            펀더멘털: '본업 실적을 바꿀 이벤트는 아니지만, 여유 현금을 쓸 만큼 재무 체력이 탄탄하다는 신호입니다.',
+            주주가치: '단순 보유가 아닌 소각까지 명시해 주식 수가 실제로 줄어듭니다. 기존 주주에게 가장 반가운 형태입니다.'
+          },
+          key_evidence: '자기주식 보통주 취득 후 전량 소각 예정, 소각 완료 예정일 명시 (예시 수치)',
+          watch_point: '실제 장내 매입 완료 및 소각 결과 보고서 공시 확인',
+          alert_priority: 'HIGH'
+        }
+      },
+      {
+        id: 'sample-2',
+        corp_name: 'OO바이오',
+        source_type: 'DART 공시',
+        published_at: '2026-12-28 11:05',
+        title: '주주배정 후 실권주 일반공모 유상증자 결정 (예시)',
+        is_sample: true,
+        analysis: {
+          sentiment: '악재',
+          confidence: 0.87,
+          certainty: '확정',
+          event_type: '자본조달',
+          scale_assessment: '기존 주식 수 대비 약 18% 희석 (예시)',
+          one_line_summary: '운영자금 목적 유상증자로 기존 지분 18% 희석 부담',
+          perspectives: {
+            단기_수급: '신주 발행가 할인과 지분 희석 우려로 단기 매도 압력이 강해질 가능성이 큽니다.',
+            펀더멘털: '운영자금과 채무상환 비중이 높아 단기 현금흐름에는 숨통이 트이지만, 새 성장 동력으로 바로 이어지긴 어렵습니다.',
+            주주가치: '주식 수가 크게 늘어나 주당 가치가 떨어집니다. 기존 주주는 추가 자금 투입 여부를 고민해야 합니다.'
+          },
+          key_evidence: '자금조달 목적: 운영자금 및 채무상환, 신주 발행비율 18% (예시 수치)',
+          watch_point: '최종 발행가액 확정 공시와 구주주 청약률 확인',
+          alert_priority: 'HIGH'
+        }
+      },
+      {
+        id: 'sample-3',
+        corp_name: 'SK하이닉스',
+        source_type: 'DART 공시',
+        published_at: '2026-12-27 16:45',
+        title: '단일판매·공급계약 체결 (예시)',
+        is_sample: true,
+        analysis: {
+          sentiment: '호재',
+          confidence: 0.82,
+          certainty: '확정',
+          event_type: '수주·계약',
+          scale_assessment: '최근 연매출 대비 약 12% 규모 (예시)',
+          one_line_summary: '연매출 12% 규모 확정 공급계약으로 실적 가시성 개선',
+          perspectives: {
+            단기_수급: '확정 수주 공시로 투자 심리에 우호적입니다. 계약 기간이 길다면 단기 급등보다 꾸준한 관심이 유리합니다.',
+            펀더멘털: '매출 대비 10% 이상 규모로 향후 실적 안정성과 가동률 상승에 직접 도움이 됩니다.',
+            주주가치: '주식 희석 없는 본업 성장 재료라 기존 주주에게 긍정적입니다.'
+          },
+          key_evidence: '계약금액: 최근 매출액 대비 12.1%, 계약기간: 2년 (예시 수치)',
+          watch_point: '계약 변경·해지나 공급 일정 연기 정정공시 여부 추적',
+          alert_priority: 'MEDIUM'
+        }
+      },
+      {
+        id: 'sample-4',
+        corp_name: 'NAVER',
+        source_type: '언론 뉴스',
+        published_at: '2026-12-27 09:30',
+        title: '해외 AI 스타트업 협업 검토 중이라는 업계 전망 (예시)',
+        is_sample: true,
+        analysis: {
+          sentiment: '판단유보',
+          confidence: 0.42,
+          certainty: '추정',
+          event_type: '신사업·기술',
+          scale_assessment: '확인불가',
+          one_line_summary: '확정되지 않은 협업 검토 기사로 사실 확인 전 보류',
+          perspectives: {
+            단기_수급: '기사 제목 기대감으로 장 초반 흔들릴 수 있으나, 확정 공시가 없으면 되돌림 위험이 큽니다.',
+            펀더멘털: '금액·수익 구조가 전혀 공개되지 않아 실적 영향은 현재로선 계산할 수 없습니다.',
+            주주가치: '아직 실제 투자나 지분 변동이 확정되지 않아 기존 주주에게 미치는 직접 영향은 없습니다.'
+          },
+          key_evidence: '기사 내 “업계 관계자”, “검토 중”, “기대감” 등 추정 표현 사용',
+          watch_point: '회사의 해명·조회공시나 정식 계약 발표 여부 확인',
+          alert_priority: 'LOW'
+        }
+      }
+    ];
+
+    const SAMPLE_INPUTS = {
+      rights: {
+        corp: 'OO화학',
+        source: 'DART 공시',
+        ret5: '3.2',
+        title: '주요사항보고서(유상증자결정)',
+        body: '자금조달의 목적: 운영자금 800억원, 채무상환자금 400억원. 발행신주 보통주 1,000만주(기존 발행주식총수 대비 15% 희석). 주주배정 후 실권주 일반공모 방식.'
+      },
+      burn: {
+        corp: '삼성전자',
+        source: 'DART 공시',
+        ret5: '-1.5',
+        title: '자기주식 취득 및 소각 결정',
+        body: '보통주 자기주식 취득 예정금액 1조원. 취득 목적은 주주가치 제고이며 취득 완료 후 전량 소각 예정.'
+      },
+      contract: {
+        corp: 'OO기계',
+        source: 'DART 공시',
+        ret5: '14.5',
+        title: '단일판매·공급계약 체결',
+        body: '계약금액 1,500억원, 최근 매출액 대비 18.4% 규모. 계약기간 18개월, 해외 글로벌 고객사 대상 확정 공급계약.'
+      },
+      rumor: {
+        corp: 'OO로봇',
+        source: '언론 뉴스',
+        ret5: '8.0',
+        title: '대기업 인수 검토 중… 시장 기대감 고조',
+        body: '업계 관계자에 따르면 대기업과 지분 협력을 검토 중인 것으로 알려졌다. 회사 측은 확정된 바 없다고 밝혔다. 시장에서는 향후 성장 기대감이 커지는 전망이다.'
+      }
+    };
+
+    const SYSTEM_PROMPT_TEXT = `당신은 한국 주식시장(KOSPI·KOSDAQ) 기업 공시 및 뉴스 분석 전문가입니다.
+입력된 원문과 보조 수치만 근거로 이벤트를 호재·악재·중립·판단유보로 분류하고,
+단기 수급·펀더멘털·주주가치 3가지 관점으로 JSON 형식으로 간결하게 해석하세요.
+
+[핵심 기준]
+1. 원문에 없는 수치·전망은 절대 지어내지 말고, 근거 부족 시 "판단유보"로 분류.
+2. DART 확정 공시와 뉴스의 추정/루머 표현("검토 중", "관계자", "기대감")을 명확히 구분.
+3. 유상증자 목적(운영자금 vs 시설투자), CB 리픽싱, 자사주 소각 여부, 매출 대비 10% 이상 수주를 중점 확인.
+4. 최근 5일·20일 주가 급등 상태에서 나온 호재는 재료 소멸 가능성을 단기 수급 관점에 명시.`;
+
+    // 상태 관리
+    let items = loadStorage(STORAGE_KEY_ITEMS, DEFAULT_ITEMS);
+    let watchlist = loadStorage(STORAGE_KEY_WATCH, DEFAULT_WATCHLIST);
+    let isLargeText = loadStorage(STORAGE_KEY_LARGE, false);
+    let activeTab = 'feed';
+    let filterSentiment = 'ALL';
+    let filterTicker = 'ALL';
+    let filterSource = 'ALL';
+    let searchQuery = '';
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('복사에 실패했습니다. 직접 드래그해 복사해주세요.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getSentimentMeta(sentiment) {
+      if (sentiment === '강한호재') return { group: 'POSITIVE', label: '▲ 강한 호재', cls: 'bg-red-100 text-red-700 border-red-200' };
+      if (sentiment === '호재') return { group: 'POSITIVE', label: '▲ 호재', cls: 'bg-red-50 text-red-600 border-red-200' };
+      if (sentiment === '강한악재') return { group: 'NEGATIVE', label: '▼ 강한 악재', cls: 'bg-blue-100 text-blue-800 border-blue-200' };
+      if (sentiment === '악재') return { group: 'NEGATIVE', label: '▼ 악재', cls: 'bg-blue-50 text-blue-700 border-blue-200' };
+      if (sentiment === '판단유보') return { group: 'NEUTRAL', label: '? 판단유보', cls: 'bg-amber-50 text-amber-800 border-amber-200' };
+      return { group: 'NEUTRAL', label: '● 중립', cls: 'bg-stone-100 text-stone-700 border-stone-200' };
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 규칙 기반 즉시 해석 엔진
+    function analyzeTextLocally({ corp, source, ret5, title, body }) {
+      const full = `${title} ${body}`;
+      const isRumor = /검토 중|관계자|전망|알려졌|기대감|관측|설|추진 중|확정된 바 없/.test(full);
+      const retNum = ret5 === '' ? null : Number(ret5);
+      const overheated = retNum !== null && !Number.isNaN(retNum) && retNum >= 10;
+
+      let sentiment = '중립';
+      let confidence = 0.65;
+      let event_type = '기타';
+      let certainty = isRumor ? '추정' : (source === 'DART 공시' ? '확정' : '추정');
+      let scale_assessment = '본문 기준 확인 필요';
+      let summary = `${corp} ${title}`.slice(0, 42);
+      let shortTerm = '단기 수급 반응은 시장 분위기와 거래량을 함께 확인하세요.';
+      let fundamental = '매출·이익에 미치는 구체적 수치를 추가 확인해야 합니다.';
+      let shareholder = '기존 주주의 지분 희석이나 배당 변화 여부를 점검하세요.';
+      let evidence = title;
+      let watchPoint = '후속 정정공시 또는 실적 반영 여부 확인';
+      let alertPriority = 'MEDIUM';
+
+      if (/자사주|자기주식/.test(full) && /소각/.test(full)) {
+        sentiment = isRumor ? '호재' : '강한호재';
+        confidence = isRumor ? 0.62 : 0.9;
+        event_type = '주주환원';
+        summary = `${corp} 자사주 소각으로 주당 가치 상승 기대`;
+        shortTerm = overheated
+          ? `최근 5일(${retNum}%) 급등 후 발표되어 단기 재료 소멸 매물을 주의하세요.`
+          : '확정된 주주환원 재료로 기관·외국인 수급에 우호적입니다.';
+        fundamental = '본업 실적을 직접 바꾸진 않지만 현금 창출력에 대한 자신감을 보여줍니다.';
+        shareholder = '단순 보유가 아닌 소각까지 명시해 주식 수가 실제로 줄어듭니다.';
+        evidence = '자기주식 소각 문구 확인';
+        watchPoint = '실제 취득 완료 및 소각 완료 공시 추적';
+        alertPriority = isRumor ? 'MEDIUM' : 'HIGH';
+      } else if (/유상증자/.test(full)) {
+        event_type = '자본조달';
+        const isOperating = /운영자금|채무상환|타법인/.test(full);
+        const isFacility = /시설자금|시설투자|설비/.test(full);
+        if (isOperating) {
+          sentiment = /2\d%|3\d%|4\d%|5\d%/.test(full) ? '강한악재' : '악재';
+          confidence = 0.86;
+          summary = `${corp} 운영·채무 목적 유상증자로 희석 부담`;
+          shortTerm = '신주 할인 발행과 지분 희석 우려로 단기 매도 압력이 커질 수 있습니다.';
+          fundamental = '당장 급한 자금 압박은 덜 수 있으나 수익성 개선 여부는 불투명합니다.';
+          shareholder = '기존 주주 지분율이 줄어 주당 가치에 불리하게 작용합니다.';
+          evidence = '운영자금/채무상환 목적 유상증자 문구 확인';
+          alertPriority = 'HIGH';
+        } else if (isFacility) {
+          sentiment = '판단유보';
+          confidence = 0.55;
+          summary = `${corp} 시설투자 유상증자, 수익성 검증 필요`;
+          shortTerm = '단기 희석 부담과 중장기 성장 기대가 엇갈릴 수 있습니다.';
+          fundamental = '증설이 실제 매출·이익 증가로 이어지는지 확인해야 합니다.';
+          shareholder = '단기 희석 부담은 있으나 투자 성과가 크면 상쇄 가능합니다.';
+          evidence = '시설투자 목적 유상증자 문구 확인';
+        } else {
+          sentiment = '악재';
+          confidence = 0.72;
+          summary = `${corp} 유상증자 공시, 자금 목적 확인 필수`;
+          shortTerm = '자금 목적이 불명확하면 시장이 보수적으로 반응하는 경향이 있습니다.';
+          fundamental = '조달 자금의 수익성을 본문에서 반드시 확인하세요.';
+          shareholder = '신주 발행으로 기존 지분 희석 가능성이 높습니다.';
+        }
+        watchPoint = '최종 발행가액 확정 및 청약률 공시 확인';
+      } else if (/전환사채|신주인수권부사채|\bCB\b|\bBW\b/.test(full)) {
+        event_type = '자본조달';
+        sentiment = /리픽싱|전환가.*조정/.test(full) ? '악재' : '중립';
+        confidence = 0.74;
+        summary = `${corp} CB·BW 발행, 희석·리픽싱 조건 점검`;
+        shortTerm = '잠재 매물(오버행) 우려로 주가 상단이 눌릴 수 있습니다.';
+        fundamental = '이자 부담은 낮아질 수 있으나 만기 상환 능력을 함께 봐야 합니다.';
+        shareholder = /리픽싱/.test(full)
+          ? '리픽싱(전환가 하향 조정) 조건이 있어 하락 시 희석 위험이 큽니다.'
+          : '향후 주식 전환 시 기존 주주 지분이 희석될 수 있습니다.';
+        watchPoint = '전환 가능 시점과 전환가 조정(리픽싱) 한도 확인';
+        alertPriority = sentiment === '악재' ? 'HIGH' : 'MEDIUM';
+      } else if (/공급계약|수주|단일판매/.test(full)) {
+        event_type = '수주·계약';
+        const bigMatch = full.match(/(\d+(?:\.\d+)?)\s*%/);
+        const pct = bigMatch ? parseFloat(bigMatch[1]) : null;
+        if (pct !== null) scale_assessment = `최근 매출 대비 약 ${pct}%`;
+        sentiment = pct !== null && pct >= 10 ? '호재' : '중립';
+        if (isRumor) sentiment = '판단유보';
+        confidence = isRumor ? 0.45 : (pct !== null && pct >= 10 ? 0.84 : 0.64);
+        summary = `${corp} 공급계약 체결${pct ? ` (매출 대비 ${pct}%)` : ''}`;
+        shortTerm = overheated
+          ? `최근 5일(${retNum}%) 급등 상태라 호재에도 차익 매물(재료 소멸)을 주의하세요.`
+          : '확정 수주 소식으로 단기 투자 심리에 긍정적입니다.';
+        fundamental = pct !== null && pct >= 10
+          ? `연매출의 ${pct}% 수준으로 향후 실적 가시성을 높여줍니다.`
+          : '매출 대비 규모가 큰지 본문 금액을 반드시 확인하세요.';
+        shareholder = '주식 희석 없는 본업 성장 재료입니다.';
+        evidence = pct !== null ? `매출액 대비 ${pct}% 문구 확인` : '공급계약 체결 문구 확인';
+        watchPoint = '계약 기간과 정정(해지·지연) 공시 여부 확인';
+        alertPriority = sentiment === '호재' ? 'HIGH' : 'MEDIUM';
+      } else if (/소송|과징금|횡령|배임|거래정지|감사의견 거절|영업정지/.test(full)) {
+        event_type = '규제·소송';
+        sentiment = /횡령|배임|거래정지|의견 거절/.test(full) ? '강한악재' : '악재';
+        confidence = 0.88;
+        summary = `${corp} 규제·소송 리스크 발생, 원문 확인 필수`;
+        shortTerm = '불확실성 확대로 단기 투매와 변동성 확대 가능성이 큽니다.';
+        fundamental = '손실 규모와 영업 차질 가능성을 보수적으로 점검해야 합니다.';
+        shareholder = '평판 훼손 및 배당 축소 등 주주가치에 부정적입니다.';
+        watchPoint = '거래소 조회공시 결과 및 법원 판결 진행 상황';
+        alertPriority = 'HIGH';
+      } else if (isRumor) {
+        sentiment = '판단유보';
+        confidence = 0.42;
+        certainty = '추정';
+        event_type = /인수|합병|협업|제휴/.test(full) ? 'M&A·투자' : '신사업·기술';
+        summary = `${corp} 확정되지 않은 뉴스, 공시 확인 전 보류`;
+        shortTerm = overheated
+          ? `최근 5일(${retNum}%) 오른 상태의 추정성 기사는 되돌림 위험이 큽니다.`
+          : '기대감으로 잠시 오를 수 있으나 확정 공시가 없으면 흔들리기 쉽습니다.';
+        fundamental = '구체적 계약 금액이나 수익 구조가 확인되지 않아 판단을 보류합니다.';
+        shareholder = '실제 확정 전까지는 기존 주주 가치에 직접 변화가 없습니다.';
+        evidence = '기사 내 추정·검토 중 표현 확인';
+        watchPoint = '회사의 정식 공시 또는 해명 공시 여부 확인';
+        alertPriority = 'LOW';
+      } else if (/흑자전환|어닝 서프라이즈|최대 실적|영업이익 증가|배당 확대/.test(full)) {
+        event_type = /배당/.test(full) ? '주주환원' : '실적';
+        sentiment = '호재';
+        confidence = 0.78;
+        summary = `${corp} 실적·배당 개선 신호로 긍정 평가`;
+        shortTerm = overheated
+          ? `최근 5일(${retNum}%) 이미 크게 올라 단기 차익 매물을 체크하세요.`
+          : '실적·배당 개선은 수급에 긍정적 요인입니다.';
+        fundamental = '이익 체력과 현금흐름이 개선되는 긍정적 신호입니다.';
+        shareholder = '배당 여력과 기업가치 상승에 도움이 됩니다.';
+        watchPoint = '다음 분기에도 같은 흐름이 이어지는지 확인';
+        alertPriority = 'MEDIUM';
+      } else if (/적자전환|어닝 쇼크|영업이익 감소|매출 감소/.test(full)) {
+        event_type = '실적';
+        sentiment = '악재';
+        confidence = 0.78;
+        summary = `${corp} 실적 둔화 신호로 보수적 접근 필요`;
+        shortTerm = '실망 매물이 출회될 수 있어 단기 변동성에 유의하세요.';
+        fundamental = '수익성 하락이 일회성인지 구조적인지 구분이 필요합니다.';
+        shareholder = '배당 여력 축소 및 밸류에이션 부담이 커질 수 있습니다.';
+        watchPoint = '실적 부진 원인(일회성 비용 vs 업황 악화) 확인';
+        alertPriority = 'MEDIUM';
+      }
+
+      if (scale_assessment === '본문 기준 확인 필요') {
+        const amtMatch = full.match(/(\d{1,3}(?:,\d{3})*|\d+)\s*(조원|억원|백만원)/);
+        if (amtMatch) scale_assessment = `언급 금액 약 ${amtMatch[1]}${amtMatch[2]}`;
+      }
+
+      return {
+        sentiment,
+        confidence: Number(confidence.toFixed(2)),
+        certainty,
+        event_type,
+        scale_assessment,
+        one_line_summary: summary,
+        perspectives: {
+          단기_수급: shortTerm,
+          펀더멘털: fundamental,
+          주주가치: shareholder
+        },
+        key_evidence: evidence,
+        watch_point: watchPoint,
+        alert_priority: alertPriority
+      };
+    }
+
+    function sanitizeUrl(raw) {
+      if (!raw) return '';
+      const trimmed = String(raw).trim();
+      return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+    }
+
+    function getDirectLinks(item) {
+      const corp = String(item.corp_name || '').trim();
+      const cleanTitle = String(item.title || '').replace(/\(예시\)/g, '').trim();
+      const newsQuery = encodeURIComponent(`${corp} ${cleanTitle}`.trim());
+      const dartQuery = encodeURIComponent(corp || cleanTitle);
+      return {
+        exact: sanitizeUrl(item.url || item.dart_url || ''),
+        newsSearch: `https://search.naver.com/search.naver?where=news&query=${newsQuery}`,
+        dartSearch: `https://search.naver.com/search.naver?query=${dartQuery}+DART+공시`
+      };
+    }
+
+    // 렌더링
+    function renderCounts() {
+      const pos = items.filter(i => getSentimentMeta(i.analysis.sentiment).group === 'POSITIVE').length;
+      const neg = items.filter(i => getSentimentMeta(i.analysis.sentiment).group === 'NEGATIVE').length;
+      const neu = items.filter(i => getSentimentMeta(i.analysis.sentiment).group === 'NEUTRAL').length;
+      document.getElementById('count-all').textContent = items.length;
+      document.getElementById('count-pos').textContent = pos;
+      document.getElementById('count-neg').textContent = neg;
+      document.getElementById('count-neu').textContent = neu;
+
+      document.querySelectorAll('.summary-btn').forEach(btn => {
+        const active = btn.dataset.sentiment === filterSentiment;
+        btn.classList.toggle('border-2', active);
+        btn.classList.toggle('border-stone-900', active);
+        btn.classList.toggle('border-stone-200', !active);
+      });
+    }
+
+    function renderWatchlist() {
+      const wrap = document.getElementById('watchlist-chips');
+      const allChip = `<button type="button" data-ticker="ALL" class="ticker-chip px-3 py-1 rounded-full text-xs font-semibold transition ${
+        filterTicker === 'ALL'
+          ? 'bg-stone-900 text-white'
+          : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+      }">전체</button>`;
+      const chips = watchlist.map(name => `
+        <span class="inline-flex items-center rounded-full overflow-hidden border ${
+          filterTicker === name ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-200 bg-stone-100 text-stone-700'
+        }">
+          <button type="button" data-ticker="${escapeHtml(name)}" class="ticker-chip pl-3 pr-1.5 py-1 text-xs font-semibold">${escapeHtml(name)}</button>
+          <button type="button" data-remove-ticker="${escapeHtml(name)}" class="remove-ticker pr-2 pl-0.5 py-1 text-xs opacity-60 hover:opacity-100" aria-label="${escapeHtml(name)} 삭제">✕</button>
+        </span>
+      `).join('');
+      wrap.innerHTML = allChip + chips;
+
+      wrap.querySelectorAll('.ticker-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterTicker = btn.dataset.ticker;
+          renderWatchlist();
+          renderFeed();
+        });
+      });
+      wrap.querySelectorAll('.remove-ticker').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.removeTicker;
+          watchlist = watchlist.filter(x => x !== t);
+          if (filterTicker === t) filterTicker = 'ALL';
+          saveStorage(STORAGE_KEY_WATCH, watchlist);
+          renderWatchlist();
+          renderFeed();
+        });
+      });
+    }
+
+    function renderFeed() {
+      const listEl = document.getElementById('feed-list');
+      const emptyEl = document.getElementById('feed-empty');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = items.filter(item => {
+        const meta = getSentimentMeta(item.analysis.sentiment);
+        if (filterSentiment !== 'ALL' && meta.group !== filterSentiment) return false;
+        if (filterTicker !== 'ALL' && !String(item.corp_name || '').includes(filterTicker)) return false;
+        if (filterSource !== 'ALL' && item.source_type !== filterSource) return false;
+        if (q) {
+          const hay = `${item.corp_name} ${item.title} ${item.analysis.one_line_summary} ${item.analysis.event_type}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      listEl.innerHTML = filtered.map(item => {
+        const a = item.analysis;
+        const meta = getSentimentMeta(a.sentiment);
+        const links = getDirectLinks(item);
+        return `
+          <article class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 card-hover cursor-pointer" data-detail-id="${escapeHtml(item.id)}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${meta.cls}">${meta.label}</span>
+                <span class="font-bold text-stone-900 text-scale-base">${escapeHtml(item.corp_name)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 text-xs font-medium">${escapeHtml(a.event_type || '기타')}</span>
+                <span class="px-2 py-0.5 rounded-md bg-stone-50 border border-stone-200 text-stone-500 text-xs">${escapeHtml(item.source_type)} · ${escapeHtml(a.certainty || '확인')}</span>
+              </div>
+              <span class="text-xs text-stone-400">${escapeHtml(item.published_at)}</span>
+            </div>
+
+            <h3 class="font-bold text-stone-900 text-scale-base leading-snug mb-1.5">
+              ${escapeHtml(a.one_line_summary)}
+            </h3>
+            <p class="text-stone-500 text-xs mb-3 truncate">원문: ${escapeHtml(item.title)}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-scale-sm">
+              <div class="rounded-xl bg-stone-50 p-2.5 border border-stone-100">
+                <div class="text-xs font-bold text-stone-500 mb-0.5">단기 수급</div>
+                <p class="text-stone-700 leading-snug line-clamp-2">${escapeHtml(a.perspectives?.단기_수급 || '-')}</p>
+              </div>
+              <div class="rounded-xl bg-stone-50 p-2.5 border border-stone-100">
+                <div class="text-xs font-bold text-stone-500 mb-0.5">펀더멘털</div>
+                <p class="text-stone-700 leading-snug line-clamp-2">${escapeHtml(a.perspectives?.펀더멘털 || '-')}</p>
+              </div>
+              <div class="rounded-xl bg-stone-50 p-2.5 border border-stone-100">
+                <div class="text-xs font-bold text-stone-500 mb-0.5">주주가치</div>
+                <p class="text-stone-700 leading-snug line-clamp-2">${escapeHtml(a.perspectives?.주주가치 || '-')}</p>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
+              <span class="truncate max-w-full sm:max-w-[52%]">다음 확인: ${escapeHtml(a.watch_point || '-')}</span>
+              <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+                ${links.exact
+                  ? `<a href="${escapeHtml(links.exact)}" target="_blank" rel="noopener noreferrer" data-direct-link="1" class="px-2.5 py-1 rounded-full bg-stone-900 text-white font-semibold hover:bg-stone-700 transition">원문 보기 ↗</a>`
+                  : `<a href="${escapeHtml(links.dartSearch)}" target="_blank" rel="noopener noreferrer" data-direct-link="1" class="px-2.5 py-1 rounded-full bg-white border border-stone-300 text-stone-700 font-semibold hover:bg-stone-100 transition">공시 찾기 ↗</a>
+                     <a href="${escapeHtml(links.newsSearch)}" target="_blank" rel="noopener noreferrer" data-direct-link="1" class="px-2.5 py-1 rounded-full bg-white border border-stone-300 text-stone-700 font-semibold hover:bg-stone-100 transition">뉴스 보기 ↗</a>`
+                }
+                <span class="font-semibold text-stone-800 pl-1">자세히 →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-direct-link]').forEach(a => {
+        a.addEventListener('click', e => e.stopPropagation());
+      });
+      listEl.querySelectorAll('[data-detail-id]').forEach(card => {
+        card.addEventListener('click', () => openDetailModal(card.dataset.detailId));
+      });
+    }
+
+    function openDetailModal(id) {
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      const a = item.analysis;
+      const meta = getSentimentMeta(a.sentiment);
+      const modal = document.getElementById('detail-modal');
+      const body = document.getElementById('detail-modal-body');
+      const links = getDirectLinks(item);
+
+      body.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${meta.cls}">${meta.label}</span>
+              <span class="text-xs font-semibold text-stone-500">신뢰도 ${Math.round((a.confidence ?? 0) * 100)}% · ${escapeHtml(a.certainty || '확인')}</span>
+              <span class="text-xs text-stone-400">· ${escapeHtml(item.source_type)}</span>
+            </div>
+            <h2 class="font-bold text-stone-900 text-scale-xl leading-snug">${escapeHtml(item.corp_name)} — ${escapeHtml(a.one_line_summary)}</h2>
+            <p class="text-stone-500 text-scale-sm">${escapeHtml(item.title)} (${escapeHtml(item.published_at)})</p>
+          </div>
+          <button id="btn-close-detail" type="button" class="w-9 h-9 rounded-full hover:bg-stone-100 text-stone-500 font-bold shrink-0">✕</button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3">
+          <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4">
+            <div class="text-xs font-bold text-stone-500 mb-1">1. 단기 수급 관점</div>
+            <p class="text-stone-800 text-scale-base leading-relaxed">${escapeHtml(a.perspectives?.단기_수급 || '-')}</p>
+          </div>
+          <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4">
+            <div class="text-xs font-bold text-stone-500 mb-1">2. 펀더멘털(실적·재무) 관점</div>
+            <p class="text-stone-800 text-scale-base leading-relaxed">${escapeHtml(a.perspectives?.펀더멘털 || '-')}</p>
+          </div>
+          <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4">
+            <div class="text-xs font-bold text-stone-500 mb-1">3. 주주가치 관점</div>
+            <p class="text-stone-800 text-scale-base leading-relaxed">${escapeHtml(a.perspectives?.주주가치 || '-')}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-scale-sm">
+          <div class="rounded-2xl border border-stone-200 p-3.5">
+            <div class="text-xs font-bold text-stone-500 mb-1">규모 평가</div>
+            <p class="text-stone-800">${escapeHtml(a.scale_assessment || '확인불가')}</p>
+          </div>
+          <div class="rounded-2xl border border-stone-200 p-3.5">
+            <div class="text-xs font-bold text-stone-500 mb-1">핵심 근거</div>
+            <p class="text-stone-800">${escapeHtml(a.key_evidence || '-')}</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-scale-sm">
+          <div class="text-xs font-bold text-amber-800 mb-0.5">다음 체크 포인트</div>
+          <p class="text-amber-950 font-medium">${escapeHtml(a.watch_point || '-')}</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          ${links.exact ? `<a href="${escapeHtml(links.exact)}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] text-center px-4 py-2.5 rounded-xl bg-stone-900 text-white text-scale-sm font-bold hover:bg-stone-700 transition">저장된 원문 바로 열기 ↗</a>` : ''}
+          <a href="${escapeHtml(links.dartSearch)}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[130px] text-center px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-800 text-scale-sm font-semibold hover:bg-stone-100 transition">DART 공시 검색 ↗</a>
+          <a href="${escapeHtml(links.newsSearch)}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[130px] text-center px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-800 text-scale-sm font-semibold hover:bg-stone-100 transition">네이버 뉴스 검색 ↗</a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
+          <div class="flex gap-2">
+            <button id="btn-copy-item-json" type="button" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs font-semibold hover:bg-stone-100 transition">
+              JSON 복사
+            </button>
+            <button id="btn-delete-item" type="button" class="px-3.5 py-2 rounded-xl border border-red-200 bg-red-50 text-red-700 text-xs font-semibold hover:bg-red-100 transition">
+              삭제
+            </button>
+          </div>
+          <button id="btn-close-detail-bottom" type="button" class="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-700 transition">
+            닫기
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+
+      const close = () => modal.classList.add('hidden');
+      document.getElementById('btn-close-detail').addEventListener('click', close);
+      document.getElementById('btn-close-detail-bottom').addEventListener('click', close);
+      document.getElementById('btn-copy-item-json').addEventListener('click', () => {
+        copyText(JSON.stringify(a, null, 2), '이 해석의 JSON을 복사했습니다.');
+      });
+      document.getElementById('btn-delete-item').addEventListener('click', () => {
+        items = items.filter(x => x.id !== id);
+        saveStorage(STORAGE_KEY_ITEMS, items);
+        close();
+        renderCounts();
+        renderFeed();
+        showToast('항목을 삭제했습니다.');
+      });
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ['feed', 'analyze', 'import'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('border-stone-900', active);
+        btn.classList.toggle('text-stone-900', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-stone-500', !active);
+      });
+    }
+
+    function applyLargeText() {
+      document.documentElement.classList.toggle('large-text', isLargeText);
+      const btn = document.getElementById('btn-large-text');
+      btn.setAttribute('aria-pressed', String(isLargeText));
+      btn.textContent = isLargeText ? '가- 보통 글자' : '가+ 글자 크게';
+      btn.classList.toggle('bg-stone-900', isLargeText);
+      btn.classList.toggle('text-white', isLargeText);
+      btn.classList.toggle('border-stone-900', isLargeText);
+      btn.classList.toggle('bg-white', !isLargeText);
+      btn.classList.toggle('text-stone-700', !isLargeText);
+      btn.classList.toggle('border-stone-300', !isLargeText);
+    }
+
+    // 이벤트 연결
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('.summary-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterSentiment = btn.dataset.sentiment;
+        renderCounts();
+        renderFeed();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderFeed();
+    });
+
+    document.getElementById('source-filter').addEventListener('change', e => {
+      filterSource = e.target.value;
+      renderFeed();
+    });
+
+    document.getElementById('btn-reset-filters').addEventListener('click', () => {
+      filterSentiment = 'ALL';
+      filterTicker = 'ALL';
+      filterSource = 'ALL';
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('source-filter').value = 'ALL';
+      renderCounts();
+      renderWatchlist();
+      renderFeed();
+    });
+
+    document.getElementById('btn-large-text').addEventListener('click', () => {
+      isLargeText = !isLargeText;
+      saveStorage(STORAGE_KEY_LARGE, isLargeText);
+      applyLargeText();
+    });
+
+    // 쉬운 용어 모달
+    const glossaryModal = document.getElementById('glossary-modal');
+    document.getElementById('btn-open-glossary').addEventListener('click', () => glossaryModal.classList.remove('hidden'));
+    document.getElementById('btn-close-glossary').addEventListener('click', () => glossaryModal.classList.add('hidden'));
+    glossaryModal.addEventListener('click', e => { if (e.target === glossaryModal) glossaryModal.classList.add('hidden'); });
+
+    // 상세 모달 바깥 클릭 닫기
+    const detailModal = document.getElementById('detail-modal');
+    detailModal.addEventListener('click', e => { if (e.target === detailModal) detailModal.classList.add('hidden'); });
+
+    // 관심 종목 추가 모달
+    const tickerModal = document.getElementById('ticker-modal');
+    document.getElementById('btn-add-ticker').addEventListener('click', () => {
+      document.getElementById('ticker-input').value = '';
+      tickerModal.classList.remove('hidden');
+      setTimeout(() => document.getElementById('ticker-input').focus(), 50);
+    });
+    document.getElementById('btn-close-ticker').addEventListener('click', () => tickerModal.classList.add('hidden'));
+    tickerModal.addEventListener('click', e => { if (e.target === tickerModal) tickerModal.classList.add('hidden'); });
+    document.getElementById('ticker-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('ticker-input').value.trim();
+      if (!val) return;
+      if (!watchlist.includes(val)) {
+        watchlist.push(val);
+        saveStorage(STORAGE_KEY_WATCH, watchlist);
+        renderWatchlist();
+        showToast(`${val} 종목을 추가했습니다.`);
+      } else {
+        showToast('이미 관심 종목에 있습니다.');
+      }
+      tickerModal.classList.add('hidden');
+    });
+
+    // 샘플 버튼 채우기
+    document.querySelectorAll('.sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = SAMPLE_INPUTS[btn.dataset.sample];
+        if (!s) return;
+        document.getElementById('input-corp').value = s.corp;
+        document.getElementById('input-source').value = s.source;
+        document.getElementById('input-ret5').value = s.ret5;
+        document.getElementById('input-title').value = s.title;
+        document.getElementById('input-body').value = s.body;
+        showToast('예시 내용을 채웠습니다. 아래 버튼을 눌러보세요.');
+      });
+    });
+
+    // 직접 해석하기 폼 제출
+    document.getElementById('analyze-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const corp = document.getElementById('input-corp').value.trim();
+      const source = document.getElementById('input-source').value;
+      const ret5 = document.getElementById('input-ret5').value.trim();
+      const title = document.getElementById('input-title').value.trim();
+      const url = sanitizeUrl(document.getElementById('input-url').value);
+      const body = document.getElementById('input-body').value.trim();
+      if (!corp || !title || !body) return;
+
+      const analysis = analyzeTextLocally({ corp, source, ret5, title, body });
+      const now = new Date();
+      const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const newItem = {
+        id: 'user-' + Date.now(),
+        corp_name: corp,
+        source_type: source,
+        published_at: stamp,
+        title,
+        url,
+        is_sample: false,
+        analysis
+      };
+
+      items.unshift(newItem);
+      saveStorage(STORAGE_KEY_ITEMS, items);
+      filterSentiment = 'ALL';
+      filterTicker = 'ALL';
+      filterSource = 'ALL';
+      renderCounts();
+      renderWatchlist();
+      renderFeed();
+      switchTab('feed');
+      showToast('해석을 완료해 목록 맨 위에 추가했습니다.');
+    });
+
+    document.getElementById('btn-clear-form').addEventListener('click', () => {
+      document.getElementById('analyze-form').reset();
+    });
+
+    // JSON 가져오기
+    document.getElementById('btn-import-json').addEventListener('click', () => {
+      const raw = document.getElementById('json-import-input').value.trim();
+      if (!raw) {
+        showToast('붙여넣을 JSON 내용을 입력해주세요.');
+        return;
+      }
+      try {
+        const cleaned = raw.replace(/^```json\s*/i, '').replace(/^```\s*/, '').replace(/```$/, '').trim();
+        const parsed = JSON.parse(cleaned);
+        const list = Array.isArray(parsed) ? parsed : [parsed];
+        let added = 0;
+
+        list.forEach(obj => {
+          const analysis = obj.analysis ? obj.analysis : obj;
+          if (!analysis || !analysis.sentiment || !analysis.one_line_summary) return;
+          items.unshift({
+            id: 'imp-' + Date.now() + '-' + added,
+            corp_name: obj.corp_name || '직접 추가 종목',
+            source_type: obj.source_type || 'DART 공시',
+            published_at: obj.rcept_dt || obj.published_at || '방금 전',
+            title: obj.report_nm || obj.title || analysis.one_line_summary,
+            url: sanitizeUrl(obj.dart_url || obj.url || obj.link || ''),
+            is_sample: false,
+            analysis
+          });
+          added++;
+        });
+
+        if (added === 0) {
+          showToast('sentiment와 one_line_summary 항목이 포함된 JSON이 필요합니다.');
+          return;
+        }
+        saveStorage(STORAGE_KEY_ITEMS, items);
+        document.getElementById('json-import-input').value = '';
+        renderCounts();
+        renderFeed();
+        switchTab('feed');
+        showToast(`${added}건을 카드로 추가했습니다.`);
+      } catch (err) {
+        showToast('JSON 형식이 올바르지 않습니다. 쉼표나 따옴표를 확인해주세요.');
+      }
+    });
+
+    document.getElementById('btn-copy-prompt').addEventListener('click', () => {
+      copyText(SYSTEM_PROMPT_TEXT, 'AI 해석 프롬프트를 복사했습니다.');
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      copyText(JSON.stringify(items, null, 2), '내 목록 전체 JSON을 복사했습니다.');
+    });
+
+    document.getElementById('btn-reset-data').addEventListener('click', () => {
+      items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+      watchlist = JSON.parse(JSON.stringify(DEFAULT_WATCHLIST));
+      saveStorage(STORAGE_KEY_ITEMS, items);
+      saveStorage(STORAGE_KEY_WATCH, watchlist);
+      filterSentiment = 'ALL';
+      filterTicker = 'ALL';
+      filterSource = 'ALL';
+      renderCounts();
+      renderWatchlist();
+      renderFeed();
+      switchTab('feed');
+      showToast('예시 데이터 4건으로 초기화했습니다.');
+    });
+
+    // GitHub Pages 등에서 latest_feed.json 자동 불러오기
+    async function loadLatestFeedIfAvailable() {
+      if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
+      try {
+        const res = await fetch('./latest_feed.json?ts=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) return;
+
+        const mapped = data
+          .filter(obj => obj && (obj.analysis || obj).sentiment && (obj.analysis || obj).one_line_summary)
+          .map((obj, idx) => {
+            const analysis = obj.analysis ? obj.analysis : obj;
+            return {
+              id: 'auto-' + (obj.url || obj.title || idx),
+              corp_name: obj.corp_name || '종목',
+              source_type: obj.source_type || 'DART 공시',
+              published_at: obj.published_at || obj.rcept_dt || '',
+              title: obj.title || obj.report_nm || analysis.one_line_summary,
+              url: sanitizeUrl(obj.url || obj.dart_url || ''),
+              is_sample: false,
+              analysis
+            };
+          });
+
+        if (mapped.length === 0) return;
+        const userItems = items.filter(x => String(x.id || '').startsWith('user-') || String(x.id || '').startsWith('imp-'));
+        items = [...userItems, ...mapped];
+        renderCounts();
+        renderFeed();
+      } catch (e) {
+        // latest_feed.json이 아직 없거나 오프라인일 때는 기본 예시/저장 항목을 유지
+      }
+    }
+
+    // 초기 실행
+    applyLargeText();
+    renderCounts();
+    renderWatchlist();
+    renderFeed();
+    loadLatestFeedIfAvailable();
+  </script>
+</body>
+</html>
