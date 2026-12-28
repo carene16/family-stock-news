@@ -259,7 +259,7 @@ def main() -> None:
     gemini_key = os.environ.get("GEMINI_API_KEY", "")
     naver_id = os.environ.get("NAVER_CLIENT_ID", "")
     naver_secret = os.environ.get("NAVER_CLIENT_SECRET", "")
-    model_name = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model_name = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
     if not all([dart_key, gemini_key, naver_id, naver_secret]):
         missing = [
