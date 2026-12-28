@@ -27,8 +27,8 @@ from pydantic import BaseModel, Field
 # --- 관심 종목 설정 (여기만 원하시는 종목명으로 바꾸세요) ---
 WATCHLIST = ["삼성전자", "SK하이닉스", "현대차", "NAVER"]
 LOOKBACK_DAYS = 2
-MAX_DART_PER_RUN = 5
-MAX_NEWS_PER_STOCK = 2
+MAX_DART_PER_RUN = 3
+MAX_NEWS_PER_STOCK = 1
 
 OPENDART_LIST_URL = "https://opendart.fss.or.kr/api/list.json"
 OPENDART_DOC_URL = "https://opendart.fss.or.kr/api/document.xml"
@@ -274,61 +274,70 @@ def main() -> None:
         ]
         raise RuntimeError(f".env 또는 환경 변수에 누락된 키가 있습니다: {', '.join(missing)}")
 
-    client = genai.Client(api_key=gemini_key)
+    client = genai.Client(api_key=gemini_key, http_options=types.HttpOptions(timeout=30000))
     seen = load_seen()
     cards: list[dict] = []
 
     # 1) Open DART 공시 수집 및 해석
     dart_rows = fetch_dart_items(dart_key, WATCHLIST, seen)
+    print(f"[시작] DART 신규 공시 {len(dart_rows)}건 발견", flush=True)
     for row in dart_rows:
         rcept_no = row["rcept_no"]
         corp_name = row.get("corp_name", "")
         title = row.get("report_nm", "")
         dt = row.get("rcept_dt", "")
         dart_url = f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={rcept_no}"
-        print(f"[DART] 분석 중: {corp_name} | {title}")
-
-        body = fetch_dart_body(dart_key, rcept_no) or title
-        analysis = analyze_with_gemini(client, model_name, corp_name, "DART 공시", dt, title, body)
-        cards.append(
-            {
-                "corp_name": corp_name,
-                "source_type": "DART 공시",
-                "published_at": f"{dt[:4]}-{dt[4:6]}-{dt[6:8]}" if len(dt) == 8 else dt,
-                "title": title,
-                "url": dart_url,
-                "analysis": analysis.model_dump(),
-            }
-        )
-        seen.add(f"dart:{rcept_no}")
-        time.sleep(0.5)
+        print(f"[DART] 분석 중: {corp_name} | {title}", flush=True)
+        try:
+            body = fetch_dart_body(dart_key, rcept_no) or title
+            analysis = analyze_with_gemini(client, model_name, corp_name, "DART 공시", dt, title, body)
+            cards.append(
+                {
+                    "corp_name": corp_name,
+                    "source_type": "DART 공시",
+                    "published_at": f"{dt[:4]}-{dt[4:6]}-{dt[6:8]}" if len(dt) == 8 else dt,
+                    "title": title,
+                    "url": dart_url,
+                    "analysis": analysis.model_dump(),
+                }
+            )
+            seen.add(f"dart:{rcept_no}")
+            print(f"[DART] 완료: {corp_name}", flush=True)
+        except Exception as e:
+            print(f"[DART 오류] {corp_name}: {e}", flush=True)
+        time.sleep(2.0)
 
     # 2) 네이버 뉴스 수집 및 해석
     for corp in WATCHLIST:
         news_items = fetch_naver_news(naver_id, naver_secret, corp, seen)
+        print(f"[NEWS] {corp} 신규 기사 {len(news_items)}건", flush=True)
         for n in news_items:
-            print(f"[NEWS] 분석 중: {corp} | {n['title']}")
-            analysis = analyze_with_gemini(
-                client,
-                model_name,
-                corp,
-                "언론 뉴스",
-                n["published_at"],
-                n["title"],
-                n["body"] or n["title"],
-            )
-            cards.append(
-                {
-                    "corp_name": corp,
-                    "source_type": "언론 뉴스",
-                    "published_at": n["published_at"],
-                    "title": n["title"],
-                    "url": n["url"],
-                    "analysis": analysis.model_dump(),
-                }
-            )
-            seen.add(n["key"])
-            time.sleep(0.3)
+            print(f"[NEWS] 분석 중: {corp} | {n['title']}", flush=True)
+            try:
+                analysis = analyze_with_gemini(
+                    client,
+                    model_name,
+                    corp,
+                    "언론 뉴스",
+                    n["published_at"],
+                    n["title"],
+                    n["body"] or n["title"],
+                )
+                cards.append(
+                    {
+                        "corp_name": corp,
+                        "source_type": "언론 뉴스",
+                        "published_at": n["published_at"],
+                        "title": n["title"],
+                        "url": n["url"],
+                        "analysis": analysis.model_dump(),
+                    }
+                )
+                seen.add(n["key"])
+                print(f"[NEWS] 완료: {corp}", flush=True)
+            except Exception as e:
+                print(f"[NEWS 오류] {corp}: {e}", flush=True)
+            time.sleep(2.0)
 
     OUTPUT_JSON_PATH.write_text(json.dumps(cards, ensure_ascii=False, indent=2), encoding="utf-8")
     save_seen(seen)
