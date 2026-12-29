@@ -25,7 +25,26 @@ from google.genai import types
 from pydantic import BaseModel, Field
 
 # --- 관심 종목 설정 (여기만 원하시는 종목명으로 바꾸세요) ---
-WATCHLIST = ["삼성전자", "SK하이닉스", "현대차", "NAVER"]
+DEFAULT_WATCHLIST = ["삼성전자", "SK하이닉스", "현대차", "NAVER", "알테오젠"]
+WATCHLIST_PATH = Path("watchlist.json")
+
+
+def load_watchlist() -> list[str]:
+    """watchlist.json이 있으면 그 목록을 읽고, 없으면 기본 목록을 사용."""
+    if not WATCHLIST_PATH.exists():
+        return list(DEFAULT_WATCHLIST)
+    try:
+        data = json.loads(WATCHLIST_PATH.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            cleaned = [str(x).strip() for x in data if str(x).strip()]
+            if cleaned:
+                return cleaned
+    except Exception as e:
+        print(f"[경고] watchlist.json 읽기 실패, 기본 목록 사용: {e}", flush=True)
+    return list(DEFAULT_WATCHLIST)
+
+
+WATCHLIST = load_watchlist()
 LOOKBACK_DAYS = 2
 MAX_DART_PER_RUN = 3
 MAX_NEWS_PER_STOCK = 1
@@ -274,12 +293,14 @@ def main() -> None:
         ]
         raise RuntimeError(f".env 또는 환경 변수에 누락된 키가 있습니다: {', '.join(missing)}")
 
+    watchlist = load_watchlist()
+    print(f"[관심 종목] {', '.join(watchlist)}", flush=True)
     client = genai.Client(api_key=gemini_key, http_options=types.HttpOptions(timeout=30000))
     seen = load_seen()
     cards: list[dict] = []
 
     # 1) Open DART 공시 수집 및 해석
-    dart_rows = fetch_dart_items(dart_key, WATCHLIST, seen)
+    dart_rows = fetch_dart_items(dart_key, watchlist, seen)
     print(f"[시작] DART 신규 공시 {len(dart_rows)}건 발견", flush=True)
     for row in dart_rows:
         rcept_no = row["rcept_no"]
@@ -308,7 +329,7 @@ def main() -> None:
         time.sleep(2.0)
 
     # 2) 네이버 뉴스 수집 및 해석
-    for corp in WATCHLIST:
+    for corp in watchlist:
         news_items = fetch_naver_news(naver_id, naver_secret, corp, seen)
         print(f"[NEWS] {corp} 신규 기사 {len(news_items)}건", flush=True)
         for n in news_items:
