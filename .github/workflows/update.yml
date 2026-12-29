@@ -2,7 +2,7 @@ name: Update Family Disclosure Feed
 
 on:
   schedule:
-    - cron: "0 0,9 * * 1-5"
+    - cron: "*/5 0-9 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
