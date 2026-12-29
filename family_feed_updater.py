@@ -360,9 +360,24 @@ def main() -> None:
                 print(f"[NEWS 오류] {corp}: {e}", flush=True)
             time.sleep(2.0)
 
-    OUTPUT_JSON_PATH.write_text(json.dumps(cards, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not cards:
+        print("\n신규 공시·뉴스가 없어 기존 latest_feed.json을 그대로 유지합니다.", flush=True)
+        save_seen(seen)
+        return
+
+    existing_cards: list[dict] = []
+    if OUTPUT_JSON_PATH.exists():
+        try:
+            loaded = json.loads(OUTPUT_JSON_PATH.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                existing_cards = loaded
+        except Exception:
+            existing_cards = []
+
+    merged = (cards + existing_cards)[:30]  # 최신 30건 누적 유지
+    OUTPUT_JSON_PATH.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
     save_seen(seen)
-    print(f"\n완료: 총 {len(cards)}건 저장 -> {OUTPUT_JSON_PATH}")
+    print(f"\n완료: 신규 {len(cards)}건 추가 (총 {len(merged)}건 유지) -> {OUTPUT_JSON_PATH}", flush=True)
     print("latest_feed.json 내용을 홈페이지의 [JSON 가져오기] 탭에 붙여넣으세요!")
 
 
