@@ -2,6 +2,98 @@
   {
     "corp_name": "셀트리온",
     "source_type": "언론 뉴스",
+    "published_at": "Wed, 30 Dec 2026 13:56:00 +0900",
+    "title": "셀트리온 23만2,000원…장중 고가서 3.34% 상승",
+    "url": "https://www.job-post.co.kr/news/articleView.html?idxno=248632",
+    "analysis": {
+      "sentiment": "중립",
+      "confidence": 0.3,
+      "certainty": "확정",
+      "event_type": "기타",
+      "scale_assessment": "단순 주가 변동 뉴스",
+      "one_line_summary": "셀트리온 주가 장중 3.34% 상승한 23만2000원 기록",
+      "perspectives": {
+        "단기_수급": "장중 주가 상승에 대한 단순 시세 전달 기사로 특별한 수급 유입 요인은 명시되어 있지 않습니다.",
+        "펀더멘털": "기업의 실적이나 재무 상태에 직접적인 변화를 주는 공시나 실질 내용이 없습니다.",
+        "주주가치": "지분 희석이나 주주환원 등 주주가치에 영향을 미칠 만한 구체적 사건이 포함되어 있지 않습니다."
+      },
+      "key_evidence": "30일 오후 1시 45분 기준 유가증권시장에서 셀트리온 주가가 전 거래일보다 3.34% 오른 232,000원을 기록함.",
+      "watch_point": "실질적인 기업 공시 및 수급 변화 요인 확인 필요",
+      "alert_priority": "SKIP"
+    }
+  },
+  {
+    "corp_name": "일라이릴리",
+    "source_type": "언론 뉴스",
+    "published_at": "Wed, 30 Dec 2026 13:44:00 +0900",
+    "title": "올해 세 번째 CEO 맞은 한미약품… 최인영 대표, 성장세 유지·조직 안정...",
+    "url": "http://www.thevaluenews.co.kr/news/view.php?idx=204898",
+    "analysis": {
+      "sentiment": "중립",
+      "confidence": 0.5,
+      "certainty": "확정",
+      "event_type": "기타",
+      "scale_assessment": "일라이릴리와의 기술수출 및 선급금 반영에 대한 과거 실적 회고 내용임.",
+      "one_line_summary": "한미약품의 과거 일라이릴리 기술수출 및 실적 반영 관련 보도",
+      "perspectives": {
+        "단기_수급": "이미 과거에 발생하여 실적에 반영된 내용으로 단기 수급 영향은 제한적입니다.",
+        "펀더멘털": "과거 선급금 유입으로 매출과 영업이익이 증가했던 실적을 되짚는 내용입니다.",
+        "주주가치": "신규 이벤트가 아닌 과거 사실의 언급으로 주주가치에 직접적인 변동은 없습니다."
+      },
+      "key_evidence": "지난 6월 미국 일라이릴리에 단장증후군 치료제 후보물질 소네페글루타이드 기술수출 선급금 7500만달러 매출 반영",
+      "watch_point": "새로운 기술수출이나 파이프라인 진척 여부",
+      "alert_priority": "SKIP"
+    }
+  },
+  {
+    "corp_name": "리가켐바이오",
+    "source_type": "언론 뉴스",
+    "published_at": "Wed, 30 Dec 2026 12:56:00 +0900",
+    "title": "항암·세포치료제까지 코로나 바구니로…앱클론·네이처셀 묶인 기묘한...",
+    "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=519193",
+    "analysis": {
+      "sentiment": "중립",
+      "confidence": 0.3,
+      "certainty": "추정",
+      "event_type": "기타",
+      "scale_assessment": "구체적인 수치나 계약 규모가 없는 일반적인 주가 변동 뉴스임",
+      "one_line_summary": "바이오 연구개발 투자심리 회복 영향으로 리가켐바이오 주가 강세",
+      "perspectives": {
+        "단기_수급": "바이오 섹터 전반의 투자심리 개선으로 매수세가 유입될 수 있으나 실질적인 개별 호재 공시는 없음.",
+        "펀더멘털": "기업의 재무 상태나 실적에 직접적인 변화를 주는 구체적인 팩트가 포함되어 있지 않음.",
+        "주주가치": "주가 상승 분위기는 긍정적이나 지분 희석이나 주주환원 등 실질적 가치 변동 요인은 없음."
+      },
+      "key_evidence": "항체약물접합체(ADC) 등 차세대 항암 치료제 기술을 보유한 리가켐바이오는 바이오 연구개발 투자심리 회복의 영향을 받음",
+      "watch_point": "실제 기술이전이나 수주 등 펀더멘털을 개선할 수 있는 후속 공시 여부",
+      "alert_priority": "SKIP"
+    }
+  },
+  {
+    "corp_name": "에이프릴바이오",
+    "source_type": "언론 뉴스",
+    "published_at": "Wed, 30 Dec 2026 10:10:00 +0900",
+    "title": "에이피알, 메디큐브 등 6개 브랜드 개인정보 유출 가능성 공지",
+    "url": "https://www.socialvalue.kr/news/view/1065575372548694",
+    "analysis": {
+      "sentiment": "악재",
+      "confidence": 0.8,
+      "certainty": "확정",
+      "event_type": "규제·소송",
+      "scale_assessment": "브랜드 개인정보 유출 가능성에 따른 기업 이미지 타격 및 법적 리스크 존재",
+      "one_line_summary": "에이프릴바이오 관계사 브랜드 개인정보 유출 가능성 공지",
+      "perspectives": {
+        "단기_수급": "개인정보 유출 이슈로 인한 투자 심리 위축 및 단기 주가 하방 압력이 발생할 수 있습니다.",
+        "펀더멘털": "직접적인 매출 감소나 자산 손실로 즉각 이어지지는 않으나, 향후 과징금 부과 가능성 등이 존재합니다.",
+        "주주가치": "기업 이미지 훼손 및 소비자 신뢰 하락으로 인해 주주가치에 부정적인 영향을 미칩니다."
+      },
+      "key_evidence": "메디큐브, 에이프릴 스킨 등 6개 브랜드의 이름, 전화번호, 이메일 주소 등 개인정보 유출 가능성 공지",
+      "watch_point": "실제 유출 규모 확정 여부 및 규제 기관의 조사 및 과징금 부과 여부",
+      "alert_priority": "MEDIUM"
+    }
+  },
+  {
+    "corp_name": "셀트리온",
+    "source_type": "언론 뉴스",
     "published_at": "Wed, 30 Dec 2026 01:30:00 +0900",
     "title": "셀트리온 , 자가면역질환 신약 'CT-P77' 한·미 임상 1상 IND 제출…신약...",
     "url": "http://www.thefirstmedia.net/news/articleView.html?idxno=217609",
