@@ -2,6 +2,121 @@
   {
     "corp_name": "셀트리온",
     "source_type": "언론 뉴스",
+    "published_at": "Wed, 30 Dec 2026 21:30:00 +0900",
+    "title": "코스피, 1%대 낙폭에 5200선 밑으로...삼성바이오로직스, 셀트리온 등 상...",
+    "url": "http://www.econonews.co.kr/news/articleView.html?idxno=449499",
+    "analysis": {
+      "sentiment": "중립",
+      "confidence": 0.3,
+      "certainty": "확정",
+      "event_type": "기타",
+      "scale_assessment": "시장 지수 하락 속 개별 종목의 주가 상승 기록 외에 구체적인 공시나 실적, 계약 내용이 없음",
+      "one_line_summary": "코스피 약세장 속에서 셀트리온 주가는 상승 마감",
+      "perspectives": {
+        "단기_수급": "지수 하락 흐름과 달리 개별 종목으로 소폭의 매수세가 유입되어 주가가 방어되거나 상승했습니다.",
+        "펀더멘털": "기업의 실적이나 자금 조달, 신규 수주 등 펀더멘털에 직접적인 영향을 주는 새로운 팩트가 없습니다.",
+        "주주가치": "지분 희석이나 주주환원 등 주주가치에 변화를 주는 이벤트가 포함되어 있지 않습니다."
+      },
+      "key_evidence": "코스피 1%대 낙폭 하락 장세에서 셀트리온이 3.56% 상승했다는 단순 시황 뉴스 내용",
+      "watch_point": "이후 기업의 실적 발표나 공식적인 수주 및 계약 공시 여부를 확인해야 합니다.",
+      "alert_priority": "SKIP"
+    }
+  },
+  {
+    "corp_name": "일라이릴리",
+    "source_type": "언론 뉴스",
+    "published_at": "Wed, 30 Dec 2026 20:36:00 +0900",
+    "title": "간 넘어 심장으로…中 RNA 치료제 최대 25.2억달러 빅딜",
+    "url": "https://www.medipana.com/news/articleView.html?idxno=425529",
+    "analysis": {
+      "sentiment": "판단유보",
+      "confidence": 0.4,
+      "certainty": "추정",
+      "event_type": "신사업·기술",
+      "scale_assessment": "핵심 조건 및 계약 주체가 혼재되어 있어 본문 내용만으로는 일라이릴리의 정확한 계약 규모와 세부 내용을 특정하기 어려움",
+      "one_line_summary": "일라이릴리의 과거 RNA 치료제 기술이전 관련 과거 이력과 타사의 중국 빅딜 건이 혼재된 뉴스",
+      "perspectives": {
+        "단기_수급": "기존에 체결된 과거 계약에 대한 언급이 포함되어 있어 신규 수급 유입 요인으로는 작용하기 어렵습니다.",
+        "펀더멘털": "과거 체결된 계약 내용의 일부가 언급되고 있으나 현재 기업의 실적이나 재무 건전성에 미치는 즉각적인 신규 영향은 불분명합니다.",
+        "주주가치": "신규 주식 발행이나 지분 변동에 대한 구체적인 수치가 없어 주주가치에 미치는 영향을 판단하기 어렵습니다."
+      },
+      "key_evidence": "올릭스가 지난해 2월 미국 일라이 릴리와 MASH 및 비만 치료제 후보물질에 대해 최대 6억3000만달러 규모의 기술이전 계약을 체결한 사실이 언급됨",
+      "watch_point": "일라이릴리의 직접적인 신규 기술이전이나 수주 계약에 대한 확정 공시 여부 확인 필요",
+      "alert_priority": "SKIP"
+    }
+  },
+  {
+    "corp_name": "리가켐바이오",
+    "source_type": "언론 뉴스",
+    "published_at": "Wed, 30 Dec 2026 21:34:00 +0900",
+    "title": "코스피 올해 22.9% 상승·코스닥 15.8% 하락…증시 양극화",
+    "url": "https://www.koreareport.co.kr/news/articleView.html?idxno=56604",
+    "analysis": {
+      "sentiment": "중립",
+      "confidence": 0.5,
+      "certainty": "확정",
+      "event_type": "기타",
+      "scale_assessment": "단순 연간 시가총액 순위 변동 언급",
+      "one_line_summary": "리가켐바이오의 연말 기준 코스닥 시가총액 순위 하락",
+      "perspectives": {
+        "단기_수급": "과거 연간 기준의 단순 순위 변동 사실로, 단기 주가에 미치는 직접적인 수급 영향은 제한적입니다.",
+        "펀더멘털": "기업의 매출, 영업이익 등 재무적 변화와는 무관한 시가총액 순위 단순 지표입니다.",
+        "주주가치": "지분 희석이나 주주환원 등 직접적인 주주가치 변동 요인은 없습니다."
+      },
+      "key_evidence": "리가켐바이오는 8위에서 20위로 하락했다.",
+      "watch_point": "회사의 본업인 신약 개발 진행 상황 및 실적 발표 모니터링",
+      "alert_priority": "SKIP"
+    }
+  },
+  {
+    "corp_name": "에이프릴바이오",
+    "source_type": "언론 뉴스",
+    "published_at": "Wed, 30 Dec 2026 16:22:00 +0900",
+    "title": "법무부, 노란우산, 의사협회 등 개인정보 유출 발표",
+    "url": "https://www.koreareport.co.kr/news/articleView.html?idxno=56588",
+    "analysis": {
+      "sentiment": "판단유보",
+      "confidence": 0.4,
+      "certainty": "추정",
+      "event_type": "규제·소송",
+      "scale_assessment": "개인정보 유출 가능성이 언급되었으나 정확한 유출 규모 및 금액적 피해 수치는 기재되지 않음",
+      "one_line_summary": "에이피알 관련 자사 브랜드 개인정보 유출 가능성 제기",
+      "perspectives": {
+        "단기_수급": "개인정보 유출 관련 불확실성으로 인해 단기 투자 심리에 부정적 영향을 줄 수 있습니다.",
+        "펀더멘털": "실질적인 매출이나 재무제표에 미치는 구체적인 타격 규모는 추가 조사가 필요합니다.",
+        "주주가치": "기업 이미지 훼손 우려가 있으나 주주가치에 직결되는 지분 희석이나 배당 관련 내용은 없습니다."
+      },
+      "key_evidence": "자사 브랜드 6곳에서 개인정보 유출 가능성 언급",
+      "watch_point": "실제 유출 규모와 법적 제재 여부",
+      "alert_priority": "LOW"
+    }
+  },
+  {
+    "corp_name": "삼성바이오로직스",
+    "source_type": "언론 뉴스",
+    "published_at": "Wed, 30 Dec 2026 20:56:00 +0900",
+    "title": "삼성바이오 노사, 1년 진통 끝 임단협 마침표",
+    "url": "https://www.incheonilbo.com/news/articleView.html?idxno=1340563",
+    "analysis": {
+      "sentiment": "중립",
+      "confidence": 0.5,
+      "certainty": "추진중",
+      "event_type": "기타",
+      "scale_assessment": "금액이나 구체적 수치가 제시되지 않아 규모를 특정하기 어려움",
+      "one_line_summary": "삼성바이오로직스 노사 1년 만에 임단협 교섭 마무리 수순",
+      "perspectives": {
+        "단기_수급": "파업 리스크 해소 기대감은 일부 반영될 수 있으나 구체적 합의 내용이 없어 수급 영향은 제한적입니다.",
+        "펀더멘털": "노사 갈등 장기화에 따른 불확실성이 해소되는 단계이나 실적에 직접적인 미치는 영향은 크지 않습니다.",
+        "주주가치": "경영 안정을 통한 기존 주주 가치 유지 측면에서 중립적인 이벤트입니다."
+      },
+      "key_evidence": "삼성바이오로직스 노사가 1년간 이어온 임금·단체협약 교섭을 마무리하는 수순에 들어갔음",
+      "watch_point": "임단협 최종 타결 여부 및 구체적인 합의 조건",
+      "alert_priority": "LOW"
+    }
+  },
+  {
+    "corp_name": "셀트리온",
+    "source_type": "언론 뉴스",
     "published_at": "Wed, 30 Dec 2026 13:56:00 +0900",
     "title": "셀트리온 23만2,000원…장중 고가서 3.34% 상승",
     "url": "https://www.job-post.co.kr/news/articleView.html?idxno=248632",
