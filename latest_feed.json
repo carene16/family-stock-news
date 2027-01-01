@@ -2,6 +2,121 @@
   {
     "corp_name": "셀트리온",
     "source_type": "언론 뉴스",
+    "published_at": "Fri, 01 Jan 2027 21:39:00 +0900",
+    "title": "세계 부자 1위는 머스크…젠슨 황은 16위로 추락, 이재용 95위",
+    "url": "https://news.tvchosun.com/site/data/html_dir/2027/01/01/2027010190205.html",
+    "analysis": {
+      "sentiment": "중립",
+      "confidence": 1.0,
+      "certainty": "확정",
+      "event_type": "기타",
+      "scale_assessment": "글로벌 자산 순위 보도에 따른 기업 가치 직접 변동 없음",
+      "one_line_summary": "서정진 셀트리온 회장의 세계 부자 순위 471위 등재 소식",
+      "perspectives": {
+        "단기_수급": "기업의 실적이나 직접적인 재료가 아니므로 주가 수급에 미치는 영향은 제한적입니다.",
+        "펀더멘털": "기업의 매출, 영업이익 등 재무 건전성 및 펀더멘털과 무관한 단순 인물 자산 순위 기사입니다.",
+        "주주가치": "지분 변동이나 주주환원 정책과 직접적 관련이 없어 주주가치에 변화가 없습니다."
+      },
+      "key_evidence": "세계 부자 순위 보도에서 서정진 셀트리온 그룹 회장이 80억7천만달러로 471위를 기록함",
+      "watch_point": "실질적인 기업 공시 및 영업 실적 발표 여부 집중",
+      "alert_priority": "SKIP"
+    }
+  },
+  {
+    "corp_name": "일라이릴리",
+    "source_type": "언론 뉴스",
+    "published_at": "Fri, 01 Jan 2027 16:41:00 +0900",
+    "title": "中 비만약 온다…가성비로 마운자로에 도전",
+    "url": "https://www.mk.co.kr/article/12247758",
+    "analysis": {
+      "sentiment": "중립",
+      "confidence": 0.5,
+      "certainty": "추정",
+      "event_type": "신사업·기술",
+      "scale_assessment": "경쟁사들의 신약 도입 및 출시 경쟁 진행 중",
+      "one_line_summary": "중국 비만약의 국내 도입과 가격 경쟁 심화로 일라이릴리의 마운자로가 도전에 직면함",
+      "perspectives": {
+        "단기_수급": "경쟁 약물들의 국내 임상 및 품목허가 추진 소식은 단기적으로 투자 심리에 중립적 영향을 줍니다.",
+        "펀더멘털": "향후 국내 비만 치료제 시장에서 가격 경쟁이 심화될 경우 마운자로의 시장 점유율에 영향을 줄 수 있습니다.",
+        "주주가치": "직접적인 지분 변동이나 재무적 영향 수치가 본문에 없어 주주가치에 미치는 영향은 제한적입니다."
+      },
+      "key_evidence": "미국 일라이릴리의 마운자로와 노보노디스크의 위고비에 맞서 국내 제약사가 중국 신약 도입 및 3상 진행, 품목허가 신청을 추진함",
+      "watch_point": "경쟁 비만약의 국내 출시 가격 및 실제 시장 점유율 변화",
+      "alert_priority": "LOW"
+    }
+  },
+  {
+    "corp_name": "리가켐바이오",
+    "source_type": "언론 뉴스",
+    "published_at": "Fri, 01 Jan 2027 18:34:00 +0900",
+    "title": "항체 대신 인지질로 암세포 겨냥…美 셀렉타, 한국 등 특허망 확대",
+    "url": "https://www.medipana.com/news/articleView.html?idxno=425651",
+    "analysis": {
+      "sentiment": "중립",
+      "confidence": 0.5,
+      "certainty": "추정",
+      "event_type": "신사업·기술",
+      "scale_assessment": "공동연구 파트너사의 특허 확대 뉴스로, 구체적인 금액이나 계약 규모가 명시되지 않음",
+      "one_line_summary": "공동연구 파트너사인 셀렉타의 국내 특허망 확대 소식",
+      "perspectives": {
+        "단기_수급": "직접적인 대규모 수주나 자금 유입 공시가 아니어서 단기 수급에 미치는 영향은 제한적입니다.",
+        "펀더멘털": "공동연구 파트너사의 기술 권리 확대이나, 리가켐바이오의 즉각적인 실적이나 펀더멘털 변화로 이어지기는 이릅니다.",
+        "주주가치": "지분 희석이나 주주가치에 직접적인 영향을 주는 요인은 없습니다."
+      },
+      "key_evidence": "셀렉타는 국내 리가켐바이오와 PDC 항암제 공동연구 및 기술이전 옵션계약을 체결한 기업으로 한국 특허 확대 추진",
+      "watch_point": "파트너사인 셀렉타와의 공동연구 및 기술이전 옵션계약 관련 구체적 진척 사항",
+      "alert_priority": "LOW"
+    }
+  },
+  {
+    "corp_name": "에이프릴바이오",
+    "source_type": "언론 뉴스",
+    "published_at": "Fri, 01 Jan 2027 06:00:00 +0900",
+    "title": "[2027 신년특집]국내 제약 바이오 기업, AI 신약개발 협력 가속",
+    "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019800",
+    "analysis": {
+      "sentiment": "판단유보",
+      "confidence": 0.4,
+      "certainty": "추진중",
+      "event_type": "신사업·기술",
+      "scale_assessment": "구체적인 계약 금액, 계약 기간, 지분 투자 규모 등 핵심 수치가 누락되어 정확한 규모를 파악하기 어려움",
+      "one_line_summary": "에이프릴바이오, AI 기업들과 신규 ADC 및 siRNA 치료제 공동개발 협약 체결",
+      "perspectives": {
+        "단기_수급": "AI 신약개발 및 ADC 관련 테마성 재료로 단기 관심은 받을 수 있으나, 구체적 조건이 빠져 있어 실질적인 수급 유입은 제한적일 수 있음.",
+        "펀더멘털": "장기적으로 신약 파이프라인 다변화에 기여할 수 있으나, 현재 원문만으로는 실질적인 매출이나 이익 기여도를 산정하기 어려움.",
+        "주주가치": "공동연구 및 개발 합의 단계로 당장의 지분 희석이나 직접적인 주주가치 변동 요인은 확인되지 않음."
+      },
+      "key_evidence": "에이프릴바이오, 오믹스AI와 신규 ADC 파이프라인 발굴 3자 공동연구 기본협약 체결 및 큐리진, 오믹스AI와 이중표적 siRNA 치료제 공동개발 합의",
+      "watch_point": "향후 본계약 체결 여부 및 구체적인 투자 금액, 지분 구조, 개발 일정 공시 확인 필요",
+      "alert_priority": "LOW"
+    }
+  },
+  {
+    "corp_name": "삼성바이오로직스",
+    "source_type": "언론 뉴스",
+    "published_at": "Fri, 01 Jan 2027 19:40:00 +0900",
+    "title": "‘이 3종목 다 사둘 걸’…시총 톱10 판 뒤집은 신흥 강자, 뭔가 보니 [...",
+    "url": "https://biz.heraldcorp.com/article/10985587?ref=naver",
+    "analysis": {
+      "sentiment": "중립",
+      "confidence": 0.5,
+      "certainty": "추정",
+      "event_type": "기타",
+      "scale_assessment": "원문에 구체적인 실적이나 수주, 자본조달 등의 개별 기업 이벤트 수치가 없음",
+      "one_line_summary": "과거 시가총액 상위 10개 종목 순위 변동을 다룬 단순 시황 뉴스",
+      "perspectives": {
+        "단기_수급": "특정 기업의 개별 호재나 악재가 아닌 과거 시황을 회고하는 내용으로 단기 수급에 미치는 영향은 제한적입니다.",
+        "펀더멘털": "기업의 실적, 재무 상태, 현금흐름 등에 직접적인 변화를 주는 내용이 포함되어 있지 않습니다.",
+        "주주가치": "지분 희석이나 주주환원 등 주주가치에 실질적인 영향을 주는 요인이 없습니다."
+      },
+      "key_evidence": "2025년 말 및 2026년 시가총액 상위 10개 종목 순위 변동 언급",
+      "watch_point": "개별 기업의 실적 발표 및 공시 여부 확인",
+      "alert_priority": "SKIP"
+    }
+  },
+  {
+    "corp_name": "셀트리온",
+    "source_type": "언론 뉴스",
     "published_at": "Fri, 01 Jan 2027 14:09:00 +0900",
     "title": "세계 부자 1위 머스크·젠슨 황은 16위로 '뚝'…이재용 95위",
     "url": "https://biz.sbs.co.kr/article_hub/20000356242?division=NAVER",
@@ -572,121 +687,6 @@
       "key_evidence": "삼성바이오로직스 노사가 1년간 이어온 임금·단체협약 교섭을 마무리하는 수순에 들어갔음",
       "watch_point": "임단협 최종 타결 여부 및 구체적인 합의 조건",
       "alert_priority": "LOW"
-    }
-  },
-  {
-    "corp_name": "셀트리온",
-    "source_type": "언론 뉴스",
-    "published_at": "Wed, 30 Dec 2026 13:56:00 +0900",
-    "title": "셀트리온 23만2,000원…장중 고가서 3.34% 상승",
-    "url": "https://www.job-post.co.kr/news/articleView.html?idxno=248632",
-    "analysis": {
-      "sentiment": "중립",
-      "confidence": 0.3,
-      "certainty": "확정",
-      "event_type": "기타",
-      "scale_assessment": "단순 주가 변동 뉴스",
-      "one_line_summary": "셀트리온 주가 장중 3.34% 상승한 23만2000원 기록",
-      "perspectives": {
-        "단기_수급": "장중 주가 상승에 대한 단순 시세 전달 기사로 특별한 수급 유입 요인은 명시되어 있지 않습니다.",
-        "펀더멘털": "기업의 실적이나 재무 상태에 직접적인 변화를 주는 공시나 실질 내용이 없습니다.",
-        "주주가치": "지분 희석이나 주주환원 등 주주가치에 영향을 미칠 만한 구체적 사건이 포함되어 있지 않습니다."
-      },
-      "key_evidence": "30일 오후 1시 45분 기준 유가증권시장에서 셀트리온 주가가 전 거래일보다 3.34% 오른 232,000원을 기록함.",
-      "watch_point": "실질적인 기업 공시 및 수급 변화 요인 확인 필요",
-      "alert_priority": "SKIP"
-    }
-  },
-  {
-    "corp_name": "일라이릴리",
-    "source_type": "언론 뉴스",
-    "published_at": "Wed, 30 Dec 2026 13:44:00 +0900",
-    "title": "올해 세 번째 CEO 맞은 한미약품… 최인영 대표, 성장세 유지·조직 안정...",
-    "url": "http://www.thevaluenews.co.kr/news/view.php?idx=204898",
-    "analysis": {
-      "sentiment": "중립",
-      "confidence": 0.5,
-      "certainty": "확정",
-      "event_type": "기타",
-      "scale_assessment": "일라이릴리와의 기술수출 및 선급금 반영에 대한 과거 실적 회고 내용임.",
-      "one_line_summary": "한미약품의 과거 일라이릴리 기술수출 및 실적 반영 관련 보도",
-      "perspectives": {
-        "단기_수급": "이미 과거에 발생하여 실적에 반영된 내용으로 단기 수급 영향은 제한적입니다.",
-        "펀더멘털": "과거 선급금 유입으로 매출과 영업이익이 증가했던 실적을 되짚는 내용입니다.",
-        "주주가치": "신규 이벤트가 아닌 과거 사실의 언급으로 주주가치에 직접적인 변동은 없습니다."
-      },
-      "key_evidence": "지난 6월 미국 일라이릴리에 단장증후군 치료제 후보물질 소네페글루타이드 기술수출 선급금 7500만달러 매출 반영",
-      "watch_point": "새로운 기술수출이나 파이프라인 진척 여부",
-      "alert_priority": "SKIP"
-    }
-  },
-  {
-    "corp_name": "리가켐바이오",
-    "source_type": "언론 뉴스",
-    "published_at": "Wed, 30 Dec 2026 12:56:00 +0900",
-    "title": "항암·세포치료제까지 코로나 바구니로…앱클론·네이처셀 묶인 기묘한...",
-    "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=519193",
-    "analysis": {
-      "sentiment": "중립",
-      "confidence": 0.3,
-      "certainty": "추정",
-      "event_type": "기타",
-      "scale_assessment": "구체적인 수치나 계약 규모가 없는 일반적인 주가 변동 뉴스임",
-      "one_line_summary": "바이오 연구개발 투자심리 회복 영향으로 리가켐바이오 주가 강세",
-      "perspectives": {
-        "단기_수급": "바이오 섹터 전반의 투자심리 개선으로 매수세가 유입될 수 있으나 실질적인 개별 호재 공시는 없음.",
-        "펀더멘털": "기업의 재무 상태나 실적에 직접적인 변화를 주는 구체적인 팩트가 포함되어 있지 않음.",
-        "주주가치": "주가 상승 분위기는 긍정적이나 지분 희석이나 주주환원 등 실질적 가치 변동 요인은 없음."
-      },
-      "key_evidence": "항체약물접합체(ADC) 등 차세대 항암 치료제 기술을 보유한 리가켐바이오는 바이오 연구개발 투자심리 회복의 영향을 받음",
-      "watch_point": "실제 기술이전이나 수주 등 펀더멘털을 개선할 수 있는 후속 공시 여부",
-      "alert_priority": "SKIP"
-    }
-  },
-  {
-    "corp_name": "에이프릴바이오",
-    "source_type": "언론 뉴스",
-    "published_at": "Wed, 30 Dec 2026 10:10:00 +0900",
-    "title": "에이피알, 메디큐브 등 6개 브랜드 개인정보 유출 가능성 공지",
-    "url": "https://www.socialvalue.kr/news/view/1065575372548694",
-    "analysis": {
-      "sentiment": "악재",
-      "confidence": 0.8,
-      "certainty": "확정",
-      "event_type": "규제·소송",
-      "scale_assessment": "브랜드 개인정보 유출 가능성에 따른 기업 이미지 타격 및 법적 리스크 존재",
-      "one_line_summary": "에이프릴바이오 관계사 브랜드 개인정보 유출 가능성 공지",
-      "perspectives": {
-        "단기_수급": "개인정보 유출 이슈로 인한 투자 심리 위축 및 단기 주가 하방 압력이 발생할 수 있습니다.",
-        "펀더멘털": "직접적인 매출 감소나 자산 손실로 즉각 이어지지는 않으나, 향후 과징금 부과 가능성 등이 존재합니다.",
-        "주주가치": "기업 이미지 훼손 및 소비자 신뢰 하락으로 인해 주주가치에 부정적인 영향을 미칩니다."
-      },
-      "key_evidence": "메디큐브, 에이프릴 스킨 등 6개 브랜드의 이름, 전화번호, 이메일 주소 등 개인정보 유출 가능성 공지",
-      "watch_point": "실제 유출 규모 확정 여부 및 규제 기관의 조사 및 과징금 부과 여부",
-      "alert_priority": "MEDIUM"
-    }
-  },
-  {
-    "corp_name": "셀트리온",
-    "source_type": "언론 뉴스",
-    "published_at": "Wed, 30 Dec 2026 01:30:00 +0900",
-    "title": "셀트리온 , 자가면역질환 신약 'CT-P77' 한·미 임상 1상 IND 제출…신약...",
-    "url": "http://www.thefirstmedia.net/news/articleView.html?idxno=217609",
-    "analysis": {
-      "sentiment": "호재",
-      "confidence": 0.8,
-      "certainty": "추진중",
-      "event_type": "신사업·기술",
-      "scale_assessment": "자가면역질환 신약 후보물질 CT-P77의 한국 및 미국 임상 1상 IND 제출로 신약 영역 확장 기반 마련",
-      "one_line_summary": "셀트리온, 자가면역질환 신약 'CT-P77' 한·미 임상 1상 IND 제출",
-      "perspectives": {
-        "단기_수급": "신약 임상 1상 IND 제출 소식은 신선한 R&D 모멘텀이나 초기 단계인 만큼 단기 주가에 미치는 수급 파급력은 제한적일 수 있습니다.",
-        "펀더멘털": "기존 항암제 위주에서 자가면역질환으로 신약 포트폴리오를 다변화하여 중장기 성장 동력을 확보하는 긍정적 움직임입니다.",
-        "주주가치": "초기 임상 단계로 당장의 지분 희석이나 직접적인 주주가치 훼손은 없으나 장기적 파이프라인 가치 상승을 기대할 수 있습니다."
-      },
-      "key_evidence": "자가면역질환 신약 후보물질 CT-P77 한국 및 미국 임상 1상 IND 제출",
-      "watch_point": "향후 미국 및 한국 규기관의 임상 1상 승인 여부 및 후속 임상 진행 상황",
-      "alert_priority": "MEDIUM"
     }
   }
 ]
